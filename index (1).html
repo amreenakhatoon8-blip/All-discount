@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>All Discount</title>
+<meta name="claude:search" content="All Discount is a dark neon price comparison chat app. Paste a product link from Amazon, Flipkart, Myntra and other Indian stores to compare prices, earn 1% cashback, refer a friend for a one-time reward and withdraw from a wallet by UPI or bank.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:dark;--bg:#050507;--card:#101015;--line:#22222b;--txt:#eceff4;--mut:#8b8f9a;--g:#00F5A0;--c:#00D9F5;--warn:#ffb020;--bad:#ff5d6c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{height:100%;margin:0}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--txt);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+.top{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.ib{background:none;border:0;font-size:22px;padding:4px 8px}
+.brand{font-weight:700;flex:1;background:linear-gradient(90deg,var(--g),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill{border:1px solid var(--g);background:rgba(0,245,160,.08);color:var(--g);border-radius:99px;padding:6px 14px;font-weight:700;box-shadow:0 0 12px rgba(0,245,160,.25)}
+#chat{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:12px}
+.hero{margin:auto;text-align:center;color:var(--mut);max-width:320px}.hero h2{color:var(--txt);margin:0 0 6px}
+.msg{max-width:92%;align-self:flex-end;background:#16161d;border:1px solid var(--line);border-radius:16px 16px 4px 16px;padding:8px 12px;word-break:break-all;font-size:13px;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;align-self:stretch}
+.card h3{margin:0 0 8px;font-size:15px}
+.offer{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 0;border-top:1px solid var(--line)}
+.offer b{font-size:16px}.cb{grid-column:1/-1;color:var(--g);font-size:13px}
+.tag{font-size:11px;border-radius:6px;padding:1px 6px;background:rgba(0,217,245,.15);color:var(--c);margin-left:6px}
+.btn{border:0;border-radius:10px;padding:8px 14px;font-weight:700;color:#031;background:linear-gradient(90deg,var(--g),var(--c))}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--txt);font-weight:500}.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.sm{padding:5px 10px;font-size:13px}
+.bar{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.bar input{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:11px 16px;outline:none}
+.bar input:focus,.f input:focus{border-color:var(--g)}
+.dr{position:fixed;top:0;bottom:0;left:0;width:min(86vw,320px);background:#09090d;border-right:1px solid var(--line);transform:translateX(-102%);transition:.25s;z-index:20;padding:calc(14px + env(safe-area-inset-top,0px)) 14px 14px;overflow-y:auto}
+.dr.on{transform:none}.sh{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:19;display:none}.sh.on{display:block}
+.dr h4{margin:16px 0 6px;color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.nav{display:block;width:100%;text-align:left;background:none;border:0;padding:9px 6px;border-radius:8px}.nav:hover{background:var(--card)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--mut)}
+.mo{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.7);display:none;align-items:flex-end;justify-content:center}.mo.on{display:flex}
+.md{background:var(--bg);border:1px solid var(--line);border-radius:20px 20px 0 0;width:min(100%,520px);max-height:92%;overflow-y:auto;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.md h3{margin:0 0 10px}.x{float:right}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}.stat small{color:var(--mut);display:block;font-size:11px}.stat b{font-size:17px}.stat.main b{color:var(--g)}
+.seg{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}.seg button{flex:1;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 6px}
+.seg button.sel{border-color:var(--g);color:var(--g);background:rgba(0,245,160,.08)}.seg button:disabled{opacity:.3;cursor:not-allowed}
+.f{display:flex;flex-direction:column;gap:8px;margin:8px 0}.f input{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.st{font-size:11px;border-radius:6px;padding:2px 7px;font-weight:700}.st.pending{background:rgba(255,176,32,.15);color:var(--warn)}.st.processing{background:rgba(0,217,245,.15);color:var(--c)}.st.paid,.st.confirmed{background:rgba(0,245,160,.15);color:var(--g)}
+.err{color:var(--bad);font-size:13px;min-height:18px}.mut{color:var(--mut);font-size:13px}
+.ok{text-align:center;padding:14px;border:1px solid var(--g);border-radius:14px;background:rgba(0,245,160,.06);margin:10px 0}
+.code{font:700 20px ui-monospace,monospace;letter-spacing:.12em;color:var(--c);text-align:center;border:1px dashed var(--c);border-radius:12px;padding:10px;margin:8px 0}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--card);border:1px solid var(--g);border-radius:99px;padding:8px 16px;z-index:50;display:none;font-size:14px}
+</style></head><body>
+<div class="top"><button class="ib" data-a="drawer" aria-label="Menu">☰</button><div class="brand">All Discount</div><button class="pill" data-a="wallet" id="pill">₹0</button></div>
+<div id="chat"></div>
+<div class="bar"><input id="url" placeholder="Paste a product link…" inputmode="url" autocomplete="off"><button class="btn" data-a="compare">Compare</button></div>
+<div class="sh" id="sh" data-a="drawer"></div>
+<aside class="dr" id="dr"></aside>
+<div class="mo" id="mo"><div class="md" id="md"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+const firebaseConfig={apiKey:"AIzaSyDwjUmPGrfcC90PqZSla28DYvkbRyEr6q4",authDomain:"all-discount-b7f39.firebaseapp.com",projectId:"all-discount-b7f39",storageBucket:"all-discount-b7f39.firebasestorage.app",messagingSenderId:"130500023468",appId:"1:130500023468:web:c07259137798c479b07b09"};
+/* Firebase is loaded lazily (see initFirebase) so the UI never blocks on it */
+let auth=null,fs=null,fbState="loading",cloud=true,authBusy=false;
+let initializeApp,getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,onAuthStateChanged,signOut,getFirestore,doc,getDoc,setDoc,collection,query,where,limit,getDocs;
+const fbReady=()=>{if(fbState==="ready")return true;authUI(fbState==="failed"?"Firebase not connected. Tap Retry above.":"Still connecting to Firebase. Try again in a moment.");return false};
+const NEEDS=new Set(["orders","referral","saved","settings","savetag","confirm","share","copy","refcheck","tier","method","withdraw","adv","logout","saveDeal","hist"]);
+function fail(err){console.error(err);toast("Something went wrong. Please try again.")}
+addEventListener("error",e=>fail(e.error||e.message));addEventListener("unhandledrejection",e=>fail(e.reason));
+/* ---------- storage ---------- */
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* current user's Firestore document (users/{uid}) is cached in `cur`; save() syncs it */
+let cur=null,st=null;
+const me=()=>cur;
+const flush=async()=>{if(!cur||!cloud)return;try{await setDoc(doc(fs,"users",cur.id),cur)}catch(e){console.error(e);toast("Couldn’t sync. Check your connection.")}};
+const save=()=>{if(!cur)return;cur.wallet=API.wallet(cur);clearTimeout(st);st=setTimeout(flush,400)};
+const $=s=>document.querySelector(s);
+const inr=n=>"₹"+(+n).toLocaleString("en-IN",{maximumFractionDigits:2,minimumFractionDigits:Number.isInteger(+n)?0:2});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const toast=t=>{const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",2200)};
+
+/* ---------- data layer: swap each method for a real backend call later ---------- */
+const CASHBACK_RATE=0.01, REFERRAL_REWARD=10, TIERS=[50,100,200];
+const API={
+  cashbackFor:a=>Math.round(a*CASHBACK_RATE*100)/100,
+  wallet(u){const L=u.ledger,sum=f=>L.filter(f).reduce((s,x)=>s+x.amount,0);
+    const earned=sum(x=>x.status==="confirmed"),pending=sum(x=>x.status==="pending"),out=u.withdrawals.reduce((s,w)=>s+w.amount,0);
+    return{available:Math.round((earned-out)*100)/100,pending:Math.round(pending*100)/100,earned:Math.round(earned*100)/100}},
+  placeOrder(u,o){const cb=API.cashbackFor(o.amount),id=uid("o");
+    u.orders.unshift({id,...o,cashback:cb,status:"pending",ts:Date.now()});
+    u.ledger.push({id:uid("l"),type:"cashback",orderId:id,amount:cb,status:"pending",ts:Date.now()});save()},
+  confirmOrder(u,id){const o=u.orders.find(x=>x.id===id);if(!o||o.status==="confirmed")return;o.status="confirmed";
+    const l=u.ledger.find(x=>x.orderId===id);if(l)l.status="confirmed";save()},
+  requestWithdrawal(u,amount,method,details){const w={id:uid("w"),amount,method,details,status:"pending",ts:Date.now()};u.withdrawals.unshift(w);save();return w},
+  advanceWithdrawal(w){if(!w)return;w.status={pending:"processing",processing:"paid"}[w.status]||w.status;save()}
+};
+const userName=fu=>{const em=fu.email||"";return fu.displayName||(em?em.split("@")[0]:"User")};
+const mkUser=fu=>{const em=fu.email||"";const u={id:fu.uid,profile:{name:userName(fu),email:em,photo:fu.photoURL||null},code:"AD"+fu.uid.slice(0,7).toUpperCase(),referralClaimed:false,ledger:[],orders:[],withdrawals:[],history:[],saved:[],payout:{method:"upi"},tag:"",createdAt:Date.now()};u.wallet=API.wallet(u);return u};
+async function loadUser(fu){
+  const ref=doc(fs,"users",fu.uid),snap=await getDoc(ref),name=userName(fu),em=fu.email||"";
+  if(snap.exists()){cur={...snap.data(),id:fu.uid};cur.profile={name,email:em,photo:fu.photoURL||null}}
+  else{
+    cur=mkUser(fu);
+    const pr=LS.get("ad_ref",null);
+    if(pr&&pr!==cur.code){try{const rc=await getDoc(doc(fs,"referralCodes",pr));
+      if(rc.exists()&&rc.data().uid!==fu.uid){cur.referredBy=pr;await setDoc(doc(fs,"referrals",fu.uid),{referrerUid:rc.data().uid,code:pr,ts:Date.now()})}}catch(e){console.error(e)}}
+    try{localStorage.removeItem("ad_ref")}catch(e){}
+    try{await setDoc(doc(fs,"referralCodes",cur.code),{uid:fu.uid})}catch(e){console.error(e)}
+    await setDoc(ref,cur)}
+  await checkReferral()}
+async function checkReferral(){const u=cur;if(!u||u.referralClaimed)return;
+  try{const r=await getDocs(query(collection(fs,"referrals"),where("referrerUid","==",u.id),limit(1)));
+    if(!r.empty){u.referralClaimed=true;u.ledger.push({id:uid("l"),type:"referral",amount:REFERRAL_REWARD,status:"confirmed",ts:Date.now()});save();toast("₹10 referral reward credited");render()}}catch(e){console.error(e)}}
+
+/* ---------- compare (demo prices until store/affiliate APIs are connected) ---------- */
+const STORES=["Amazon.in","Flipkart","Meesho","Myntra","Ajio","Croma","Tata Cliq"];
+const HOSTS={amazon:"Amazon.in",amzn:"Amazon.in",flipkart:"Flipkart",fkrt:"Flipkart",meesho:"Meesho",myntra:"Myntra",ajio:"Ajio",croma:"Croma",tatacliq:"Tata Cliq"};
+const hash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+function buildCard(url){let h;try{h=new URL(url).hostname}catch(e){return null}
+  const src=Object.keys(HOSTS).find(k=>h.includes(k)),store=src?HOSTS[src]:h.replace(/^www\./,"");
+  const slug=decodeURIComponent(new URL(url).pathname.split("/").filter(x=>x&&!/^(dp|p|ip|buy|product)$/i.test(x)&&!/^[\w-]{9,}$/.test(x)||/-/.test(x)).sort((a,b)=>b.length-a.length)[0]||"");
+  const title=(slug.replace(/[-_+]/g," ").trim()||"Product from "+store).replace(/\w/g,c=>c.toUpperCase()).slice(0,70);
+  let r=hash(url),base=Math.round((300+r%6500)/10)*10-1;
+  const names=[store,...STORES.filter(s=>s!==store)].slice(0,4);
+  const offers=names.map((n,i)=>({store:n,price:Math.round(base*(i?0.92+((hash(n+url)%170)/1000):1))}));
+  offers.sort((a,b)=>a.price-b.price);return{id:uid("c"),url,title,offers,ts:Date.now()}}
+function affiliate(url,u){const t=u&&u.tag;return t?url+(url.includes("?")?"&":"?")+"tag="+encodeURIComponent(t):url}
+
+/* ---------- UI ---------- */
+let thread=[];
+function render(){const u=me(),c=$("#chat");
+  $("#pill").textContent=u?inr(API.wallet(u).available):(authBusy?"…":"₹0");
+  c.innerHTML=thread.length?thread.map(t=>t.kind==="q"?`<div class="msg">${esc(t.url)}</div>`:cardHTML(t)).join(""):`<div class="hero"><h2>Find the best deal</h2>Paste any product link to compare stores and earn 1% cashback on every purchase.</div>`;
+  c.scrollTop=c.scrollHeight;renderDrawer()}
+function cardHTML(t){return`<div class="card"><h3>${esc(t.title)}</h3>`+t.offers.map((o,i)=>`<div class="offer"><div>${esc(o.store)}${i?"":'<span class="tag">Best price</span>'}</div><b>${inr(o.price)}</b>
+ <div class="cb">Cashback on ${inr(o.price)} order: ${inr(API.cashbackFor(o.price))}</div>
+ <button class="btn sm" data-a="buy" data-c="${t.id}" data-i="${i}">Buy via affiliate link</button></div>`).join("")+
+ `<div style="margin-top:6px"><button class="btn ghost sm" data-a="saveDeal" data-c="${t.id}">♡ Save deal</button></div></div>`}
+function renderDrawer(){const u=me();$("#dr").innerHTML=`<div class="brand" style="font-size:18px">All Discount</div>
+<div class="mut">${u?esc(u.profile.email):""}</div>
+<h4>Menu</h4><button class="nav" data-a="orders">🧾 Orders &amp; cashback</button><button class="nav" data-a="referral">🎁 Refer &amp; earn</button><button class="nav" data-a="saved">♡ Saved deals (${u?u.saved.length:0})</button><button class="nav" data-a="settings">⚙ Affiliate settings</button><button class="nav" data-a="logout">⎋ Log out</button>
+<h4>History</h4>${u&&u.history.length?u.history.slice(0,25).map(h=>`<button class="nav" data-a="hist" data-c="${h.id}">${esc(h.title)}</button>`).join(""):'<div class="mut">No searches yet</div>'}
+<h4>Supported stores</h4><div class="chips">${STORES.map(s=>`<span class="chip">${s}</span>`).join("")}</div>`}
+function modal(html){$("#md").innerHTML=`<button class="ib x" data-a="close">✕</button>`+html;$("#mo").classList.add("on")}
+const closeM=()=>$("#mo").classList.remove("on");
+
+/* auth */
+let mode="in";
+const AE={"auth/invalid-credential":"Wrong email or password","auth/invalid-email":"Enter a valid email","auth/email-already-in-use":"Account exists. Please sign in.","auth/weak-password":"Password must be at least 6 characters","auth/too-many-requests":"Too many attempts. Try again later.","auth/popup-closed-by-user":"Sign-in cancelled","auth/network-request-failed":"Network error"};
+const aerr=e=>AE[e.code]||"Sign-in failed ("+(e.code||"error")+")";
+function authUI(err){modal(`<h3>${mode==="in"?"Welcome back":"Create your account"}</h3><div class="mut">Sign in to earn cashback and referral rewards.</div>
+${fbState==="loading"?'<div class="mut">Connecting to Firebase…</div>':fbState==="failed"?'<div class="err">Couldn’t reach Firebase. Check your internet or ad-blocker, and open this file from https or localhost. <button class="btn ghost sm" data-a="retry">Retry</button></div>':""}
+<button class="btn" data-a="google" style="width:100%;margin-top:10px">Continue with Google</button>
+<div class="mut" style="text-align:center;margin:10px 0">or use email</div>
+<div class="f"><input id="a1" type="email" autocomplete="email" placeholder="Email address"><input id="a2" type="password" autocomplete="${mode==="in"?"current-password":"new-password"}" placeholder="Password (min 6 characters)"></div>
+<div class="err">${err||""}</div><button class="btn ghost" data-a="email" style="width:100%">${mode==="in"?"Sign in":"Create account"}</button>
+<button class="nav" data-a="toggle" style="text-align:center;color:var(--c)">${mode==="in"?"New here? Create an account":"Have an account? Sign in"}</button>
+${mode==="in"?'<button class="nav" data-a="reset" style="text-align:center;color:var(--mut)">Forgot password?</button>':""}`);$("#mo").dataset.lock="1"}
+
+/* referral */
+function refUI(){const u=me();const link=location.origin+location.pathname+"?ref="+u.code,done=u.referralClaimed;
+  modal(`<h3>Refer &amp; earn ₹10</h3>`+(done?`<div class="ok"><b>Referral limit reached: ₹10 claimed</b><div class="mut">Sharing is now locked for your account.</div></div><button class="btn" disabled>Share locked</button>`:
+  `<div class="mut">Share your link. When 1 friend signs up through it, ₹10 is added to your wallet. This reward can be claimed once.</div><div class="code">${u.code}</div>
+  <div class="mut" style="word-break:break-all">${esc(link)}</div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn" data-a="share" style="flex:1">Share</button><button class="btn ghost" data-a="copy">Copy link</button></div>
+  <div class="row" style="margin-top:14px"><span class="mut">Friend already joined?</span><button class="btn ghost sm" data-a="refcheck">Check status</button></div>`))}
+
+/* orders */
+function ordersUI(){const u=me();modal(`<h3>Orders &amp; cashback</h3>`+(u.orders.length?u.orders.map(o=>`<div class="row" style="align-items:flex-start"><div><b>${esc(o.title)}</b><div class="mut">${esc(o.store)} · ${inr(o.amount)}</div><div style="color:var(--g);font-size:13px">Cashback on ${inr(o.amount)} order: ${inr(o.cashback)}</div></div>
+<div style="text-align:right"><span class="st ${o.status}">${o.status==="pending"?"Pending":"Confirmed"}</span>${o.status==="pending"?`<div><button class="btn ghost sm" style="margin-top:6px" data-a="confirm" data-o="${o.id}">Confirm (demo)</button></div>`:""}</div></div>`).join(""):'<div class="mut">No orders yet. Tap “Buy via affiliate link” on a deal.</div>')+`<p class="mut">Cashback stays Pending until the return window ends, then it is added to your wallet.</p>`)}
+
+/* wallet / withdrawal dashboard */
+let wd={tier:null,done:null,err:""};
+const MASK=s=>s.length>4?"•••• "+s.slice(-4):s;
+function walletUI(){const u=me();if(!u)return authUI();const w=API.wallet(u),p=u.payout,m=p.method;if(wd.tier&&wd.tier>w.available)wd.tier=null;
+  const inp=(k,ph,x="")=>`<input data-f="${k}" placeholder="${ph}" value="${esc(p[k]||"")}" ${x}>`;
+  const fields={upi:inp("upi","UPI ID (name@bank)"),phonepe:inp("phonepe","PhonePe number or UPI","inputmode=text"),bank:inp("holder","Account holder name")+inp("acc","Account number",'inputmode="numeric"')+inp("ifsc","IFSC code","maxlength=11")}[m];
+  modal(`<h3>Wallet</h3><div class="stats"><div class="stat main"><small>Available</small><b>${inr(w.available)}</b></div><div class="stat"><small>Pending</small><b>${inr(w.pending)}</b></div><div class="stat"><small>Total earned</small><b>${inr(w.earned)}</b></div></div>`+
+  (wd.done?`<div class="ok"><b>✓ Withdrawal requested</b><div>${inr(wd.done.amount)} to ${esc(wd.done.details)}</div><div class="mut">Status: ${wd.done.status}. You can track it below.</div></div>`:
+  `<div class="mut">Withdraw (minimum ₹50)</div><div class="seg">${TIERS.map(t=>`<button data-a="tier" data-t="${t}" class="${wd.tier===t?"sel":""}" ${t>w.available?"disabled":""}>${inr(t)}</button>`).join("")}</div>
+  <div class="mut">Payout method</div><div class="seg">${[["upi","UPI ID"],["phonepe","PhonePe"],["bank","Bank"]].map(([k,l])=>`<button data-a="method" data-m="${k}" class="${m===k?"sel":""}">${l}</button>`).join("")}</div>
+  <div class="f" id="pf">${fields}</div><div class="err">${wd.err}</div><button class="btn" data-a="withdraw" style="width:100%" ${wd.tier?"":"disabled"}>${wd.tier?"Withdraw "+inr(wd.tier):"Select an amount"}</button>`)+
+  `<h3 style="margin-top:18px">Withdrawal history</h3>`+(u.withdrawals.length?u.withdrawals.map(x=>`<div class="row"><div><b>${inr(x.amount)}</b><div class="mut">${esc(x.details)} · ${new Date(x.ts).toLocaleDateString("en-IN")}</div></div><div style="text-align:right"><span class="st ${x.status}">${x.status[0].toUpperCase()+x.status.slice(1)}</span>${x.status!=="paid"?`<div><button class="btn ghost sm" style="margin-top:6px" data-a="adv" data-w="${x.id}">Advance (demo)</button></div>`:""}</div></div>`).join(""):'<div class="mut">No withdrawals yet</div>'))}
+function validate(p){const m=p.method;
+  if(m==="upi"&&!/^[\w.\-]{2,}@[a-zA-Z]{2,}$/.test(p.upi||""))return"Enter a valid UPI ID";
+  if(m==="phonepe"&&!/^([6-9]\d{9}|[\w.\-]{2,}@[a-zA-Z]{2,})$/.test(p.phonepe||""))return"Enter a valid PhonePe number or UPI ID";
+  if(m==="bank"){if(!(p.holder||"").trim())return"Enter account holder name";if(!/^\d{9,18}$/.test(p.acc||""))return"Account number must be 9–18 digits";if(!/^[A-Z]{4}0[A-Z0-9]{6}$/.test((p.ifsc||"").toUpperCase()))return"Enter a valid IFSC code"}return""}
+
+/* ---------- events ---------- */
+document.addEventListener("input",e=>{const k=e.target.dataset.f;if(k){const u=me();if(!u)return;u.payout[k]=k==="ifsc"?e.target.value.toUpperCase():e.target.value;save()}});
+document.addEventListener("click",e=>{const t=e.target.closest("[data-a]");if(!t)return;const a=t.dataset.a,u=me(),D=t.dataset;
+  if(NEEDS.has(a)&&!u){if(authBusy)toast("Signing you in…");else authUI("Please sign in first");return}
+  const A={
+   drawer(){$("#dr").classList.toggle("on");$("#sh").classList.toggle("on")},
+   close(){wd.done=null;wd.err="";closeM()},
+   compare(){const v=$("#url").value.trim();if(!v)return;const card=buildCard(/^https?:/i.test(v)?v:"https://"+v);if(!card)return toast("That doesn’t look like a link");
+     thread.push({kind:"q",url:v},card);if(u){u.history.unshift({id:card.id,title:card.title,url:card.url,offers:card.offers,ts:card.ts});u.history=u.history.slice(0,50);save()}$("#url").value="";render()},
+   hist(){const h=u.history.find(x=>x.id===D.c);if(!h)return;thread.push({kind:"q",url:h.url},{...h});$("#dr").classList.remove("on");$("#sh").classList.remove("on");render()},
+   buy(){const c=thread.find(x=>x.id===D.c),o=c&&c.offers[+D.i];if(!o)return;window.open(affiliate(c.url,u),"_blank","noopener");
+     if(!u)return toast("Sign in to earn cashback on your purchases");API.placeOrder(u,{title:c.title,store:o.store,amount:o.price});toast("Cashback "+inr(API.cashbackFor(o.price))+" is now Pending");render()},
+   saveDeal(){const c=thread.find(x=>x.id===D.c);if(!c)return;if(!u.saved.some(s=>s.id===c.id))u.saved.push({id:c.id,title:c.title,url:c.url});save();toast("Saved");renderDrawer()},
+   saved(){modal(`<h3>Saved deals</h3>`+(u.saved.length?u.saved.map(s=>`<div class="row"><span>${esc(s.title)}</span></div>`).join(""):'<div class="mut">Nothing saved yet</div>'))},
+   settings(){modal(`<h3>Affiliate settings</h3><div class="mut">Tag appended to outgoing store links.</div><div class="f"><input id="tg" placeholder="e.g. mytag-21" value="${esc(u.tag||"")}"></div><button class="btn" data-a="savetag">Save</button>`)},
+   savetag(){u.tag=$("#tg").value.trim();save();closeM();toast("Saved")},
+   orders(){ordersUI()},confirm(){API.confirmOrder(u,D.o);ordersUI();render();toast("Cashback confirmed and added to wallet")},
+   referral(){refUI()},
+   share(){const l=location.origin+location.pathname+"?ref="+u.code,txt="Compare prices and earn cashback on All Discount. Join with my link: "+l;
+     if(navigator.share)navigator.share({title:"All Discount",text:txt,url:l}).catch(()=>{});else A.copy()},
+   copy(){const l=location.origin+location.pathname+"?ref="+u.code;try{navigator.clipboard.writeText(l);toast("Link copied")}catch(x){toast("Copy: "+l)}},
+   async refcheck(){await checkReferral();refUI();render()},
+   wallet(){wd={tier:null,done:null,err:""};walletUI()},
+   tier(){wd.tier=+D.t;wd.err="";walletUI()},method(){u.payout.method=D.m;save();wd.err="";walletUI()},
+   withdraw(){const w=API.wallet(u);if(!wd.tier||wd.tier<50||wd.tier>w.available)return;const er=validate(u.payout);if(er){wd.err=er;return walletUI()}
+     const p=u.payout,d={upi:()=>p.upi,phonepe:()=>"PhonePe "+MASK(p.phonepe),bank:()=>p.holder+" · "+MASK(p.acc)}[p.method]();
+     wd.done=API.requestWithdrawal(u,wd.tier,p.method,d);wd.tier=null;walletUI();render()},
+   adv(){API.advanceWithdrawal(u.withdrawals.find(x=>x.id===D.w));walletUI()},
+   async logout(){await flush();$("#dr").classList.remove("on");$("#sh").classList.remove("on");if(auth)await signOut(auth)},
+   async google(){if(!fbReady())return;const p=new GoogleAuthProvider();try{await signInWithPopup(auth,p);closeM()}catch(e){if(["auth/popup-blocked","auth/operation-not-supported-in-this-environment"].includes(e.code))return signInWithRedirect(auth,p);authUI(aerr(e))}},
+   async email(){if(!fbReady())return;const em=$("#a1").value.trim(),pw=$("#a2").value;if(!em||!pw)return authUI("Enter email and password");try{await (mode==="in"?signInWithEmailAndPassword:createUserWithEmailAndPassword)(auth,em,pw);closeM()}catch(e){authUI(aerr(e))}},
+   retry(){initFirebase();authUI()},
+   toggle(){mode=mode==="in"?"up":"in";authUI()},
+   async reset(){if(!fbReady())return;const em=$("#a1").value.trim();if(!em)return authUI("Enter your email first");try{await sendPasswordResetEmail(auth,em);toast("Password reset link sent")}catch(e){authUI(aerr(e))}}
+  };try{const r=(A[a]||(()=>{}))();if(r&&r.catch)r.catch(fail)}catch(err){fail(err)}});
+$("#url").addEventListener("keydown",e=>{if(e.key==="Enter")document.querySelector('[data-a="compare"]').click()});
+$("#mo").addEventListener("click",e=>{if(e.target.id==="mo")closeM()});
+
+function boot(promptAuth){const q=new URLSearchParams(location.search);
+  if(q.get("url")&&!$("#url").value)$("#url").value=q.get("url");
+  if(cur)closeM();else if(promptAuth)authUI();
+  render()}
+const q0=new URLSearchParams(location.search).get("ref");if(q0)LS.set("ad_ref",q0.slice(0,20));
+async function initFirebase(){
+  fbState="loading";
+  try{
+    const V="https://www.gstatic.com/firebasejs/10.14.1/";
+    const [a,b,c]=await Promise.race([Promise.all([import(V+"firebase-app.js"),import(V+"firebase-auth.js"),import(V+"firebase-firestore.js")]),new Promise((_,no)=>setTimeout(()=>no(new Error("timeout")),15000))]);
+    ({initializeApp}=a);
+    ({getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,onAuthStateChanged,signOut}=b);
+    ({getFirestore,doc,getDoc,setDoc,collection,query,where,limit,getDocs}=c);
+    const app=initializeApp(firebaseConfig);auth=getAuth(app);fs=getFirestore(app);fbState="ready";
+    getRedirectResult(auth).catch(e=>{if(e&&e.code)authUI(aerr(e))});
+    onAuthStateChanged(auth,async fu=>{
+      if(!fu){const was=!!cur;cur=null;authBusy=false;thread=[];boot(was);return}
+      authBusy=true;cloud=true;closeM();render();
+      try{await loadUser(fu)}catch(e){console.error(e);cloud=false;cur=mkUser(fu);toast("Signed in, but cloud sync is off. Check Firestore database and rules.")}
+      authBusy=false;boot(false)});
+  }catch(e){console.error(e);fbState="failed";if(!cur&&$("#mo").classList.contains("on"))authUI()}
+}
+boot(true);
+initFirebase();
+</script></body></html>
